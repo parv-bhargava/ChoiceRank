@@ -1,27 +1,46 @@
-% Manuscript for the Journal of Intelligent Information Systems (Springer), Springer Nature LaTeX template (sn-jnl, December 2024).
+% Manuscript for the Journal of Intelligent Information Systems (Springer), SVJour3 smallcondensed format.
 % Build: tectonic jiis_manuscript.tex   or   latexmk -pdf jiis_manuscript.tex
 % Upload files (one flattened .tex, no subfolders): python JIIS/make_submission.py -> JIIS/dist/
 % Numbers in tables/ and figures/ are generated: scripts/eval_all.py -> significance.py -> make_tables.py / make_figures.py
-\documentclass[pdflatex,sn-basic,Numbered]{sn-jnl}
+\documentclass[smallcondensed]{svjour3}
 
+\usepackage{fix-cm}
 \usepackage{graphicx}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{multirow}
 \usepackage{url}
+\urlstyle{same}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[bookmarksdepth=3,colorlinks=true,citecolor=blue,urlcolor=blue,linkcolor=blue]{hyperref}
+\bibliographystyle{sn-basic}
+\providecommand{\bibcommenthead}{}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\bmhead}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\journalname{Journal of Intelligent Information Systems}
+\date{}
 
 \begin{document}
 
-\title[Typed Decision Models as Passage Rerankers]{Typed Decision Models as Passage Rerankers: Effectiveness, Calibration, and Context Selection}
+\title{Typed Decision Models as Passage Rerankers: Effectiveness, Calibration, and Context Selection}
+\titlerunning{Typed Decision Models as Passage Rerankers}
 
-% Anonymized for double-blind review: authors, affiliations, the corresponding author, author contributions,
-% and the repository link are on the separate title page (title_page.tex), which is not sent to reviewers.
-
-\abstract{\input{sections/abstract}}
-
-\keywords{reranking, decision models, calibration, retrieval-augmented generation, BEIR}
+\author{Parv Bhargava\textsuperscript{1} \and Aihan Liu\textsuperscript{2} \and Amir Jafari\textsuperscript{3}}
+\authorrunning{Parv Bhargava et al.}
+\institute{Parv Bhargava\textsuperscript{1} \and Amir Jafari\textsuperscript{3} \at
+Data Science Program, Columbian College of Arts and Sciences, The George Washington University, 725 21st St.\ NW, Washington, DC 20052, USA
+\and
+Aihan Liu\textsuperscript{2} (corresponding author) \at
+University Libraries, Northwestern University, Evanston, IL, USA\\
+\email{aihan.liu@northwestern.edu}}
 
 \maketitle
+
+\begin{abstract}
+\input{sections/abstract}
+\keywords{reranking, decision models, calibration, retrieval-augmented generation, BEIR}
+\end{abstract}
 
 \input{sections/intro}
 \input{sections/related}
@@ -29,8 +48,6 @@
 \input{sections/experiments}
 \input{sections/results}
 \input{sections/conclusion}
-
-\backmatter
 
 \bmhead{Supplementary information}
 Online Resource~1 contains Supplementary Tables S1--S13, Supplementary Fig.~S1, and the supplementary analyses cited in the text.
@@ -51,16 +68,21 @@ Not applicable. The study uses only publicly available benchmark collections and
 Not applicable.
 
 \bmhead{Data availability}
-All collections are publicly distributed and are downloaded automatically by the released code; the underlying Robust04, TREC News, and Signal-1M corpora remain subject to their providers' data agreements. Split IDs, input hashes, and aggregate results are available in the reproduction repository (link withheld for anonymous review).
+All collections are publicly distributed and are downloaded automatically by the released code; the underlying Robust04, TREC News, and Signal-1M corpora remain subject to their providers' data agreements. Split IDs, input hashes, and aggregate results are available in the reproduction repository at \url{https://github.com/parv-bhargava/ChoiceRank}.
 
 \bmhead{Materials availability}
 Not applicable.
 
 \bmhead{Code availability}
-Code and prompts are available in the reproduction repository (link withheld for anonymous review).
+Code and prompts are available in the reproduction repository at \url{https://github.com/parv-bhargava/ChoiceRank}.
 
 \bmhead{Author contribution}
-Withheld for anonymous review; given on the title page.
+% CRediT roles (https://credit.niso.org); to be confirmed by each co-author before submission
+Parv Bhargava: Conceptualization, Methodology, Software, Formal analysis, Investigation, Data curation, Visualization, Writing -- original draft.
+
+Aihan Liu: Validation, Writing -- review and editing.
+
+Amir Jafari: Supervision, Methodology, Validation, Writing -- review and editing.
 
 \bibliography{refs}
 
